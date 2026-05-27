@@ -6,7 +6,7 @@ import Dashboard from "./components/Dashboard";
 import CreatePost from "./components/CreatePost";
 import ScheduledPosts from "./components/ScheduledPosts";
 import Calendar from "./components/Calendar";
-import { LogOut, Chrome } from "lucide-react";
+import { LogOut } from "lucide-react";
 
 export default function App() {
   const [user, setUser] = useState(null);
