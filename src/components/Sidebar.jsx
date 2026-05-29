@@ -1,76 +1,102 @@
-import { LayoutDashboard, PlusCircle, Clock, Calendar, BarChart2, Zap } from "lucide-react";
+import { LayoutDashboard, PlusCircle, Clock, Calendar, BarChart2, Zap, Crown } from "lucide-react";
 
 const links = [
-  { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { id: "create", label: "Create Post", icon: PlusCircle },
-  { id: "scheduled", label: "Scheduled", icon: Clock },
-  { id: "calendar", label: "Calendar", icon: Calendar },
-  { id: "analytics", label: "Analytics", icon: BarChart2 },
+  { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, emoji: "🏠" },
+  { id: "create", label: "Create Post", icon: PlusCircle, emoji: "✍️" },
+  { id: "scheduled", label: "Scheduled", icon: Clock, emoji: "⏰" },
+  { id: "calendar", label: "Calendar", icon: Calendar, emoji: "📅" },
+  { id: "analytics", label: "Analytics", icon: BarChart2, emoji: "📊" },
 ];
 
 export default function Sidebar({ activePage, setActivePage }) {
   return (
     <div style={{
       width: "260px",
-      background: "white",
+      background: "linear-gradient(180deg, #110e00 0%, #0a0800 100%)",
       minHeight: "100vh", padding: "24px 16px",
       display: "flex", flexDirection: "column",
-      borderRight: "1px solid #e2e8f0",
-      boxShadow: "4px 0 20px #00000008",
-      position: "sticky", top: 0
+      borderRight: "1px solid #f59e0b22",
+      boxShadow: "4px 0 30px #f59e0b08",
+      position: "sticky", top: 0,
+      animation: "slide-in 0.5s ease-out"
     }}>
+
+      {/* Logo */}
       <div style={{ marginBottom: "40px", padding: "0 8px" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "4px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "6px" }}>
           <div style={{
-            background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
-            borderRadius: "10px", padding: "8px",
-            boxShadow: "0 4px 15px #6366f144"
+            background: "linear-gradient(135deg, #f59e0b, #fbbf24)",
+            borderRadius: "12px", padding: "9px",
+            animation: "glow-gold 2s ease-in-out infinite"
           }}>
-            <Zap size={18} color="white" />
+            <Zap size={18} color="#0a0800" />
           </div>
           <span style={{
-            fontSize: "20px", fontWeight: "800",
-            background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
-            WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent"
+            fontSize: "22px", fontWeight: "900",
+            background: "linear-gradient(135deg, #f59e0b, #fbbf24, #fde68a, #fbbf24)",
+            backgroundSize: "200% auto",
+            WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent",
+            animation: "shimmer 3s linear infinite"
           }}>PostFlow</span>
         </div>
-        <p style={{ fontSize: "11px", color: "#94a3b8", marginLeft: "38px", letterSpacing: "1px", textTransform: "uppercase" }}>Social Scheduler</p>
+        <p style={{
+          fontSize: "10px", color: "#92400e",
+          marginLeft: "40px", letterSpacing: "3px", textTransform: "uppercase"
+        }}>✦ Gold Edition ✦</p>
       </div>
 
-      <div style={{ display: "flex", flexDirection: "column", gap: "4px", flex: 1 }}>
-        {links.map(({ id, label, icon: Icon }) => (
+      {/* Nav */}
+      <div style={{ display: "flex", flexDirection: "column", gap: "6px", flex: 1 }}>
+        {links.map(({ id, label, icon: Icon, emoji }, i) => (
           <button key={id} onClick={() => setActivePage(id)} style={{
             display: "flex", alignItems: "center", gap: "12px",
-            padding: "12px 14px", borderRadius: "10px", border: "none",
+            padding: "12px 14px", borderRadius: "12px",
+            border: `1px solid ${activePage === id ? "#f59e0b55" : "transparent"}`,
             cursor: "pointer", width: "100%", textAlign: "left",
-            background: activePage === id ? "linear-gradient(135deg, #6366f111, #8b5cf611)" : "transparent",
-            color: activePage === id ? "#6366f1" : "#64748b",
-            fontWeight: activePage === id ? "600" : "400",
-            fontSize: "14px", transition: "all 0.2s",
-            borderLeft: activePage === id ? "3px solid #6366f1" : "3px solid transparent",
+            background: activePage === id
+              ? "linear-gradient(135deg, #f59e0b22, #fbbf2411)"
+              : "transparent",
+            color: activePage === id ? "#fbbf24" : "#78716c",
+            fontWeight: activePage === id ? "700" : "400",
+            fontSize: "14px", transition: "all 0.25s",
+            boxShadow: activePage === id ? "0 4px 20px #f59e0b22" : "none",
+            animationDelay: `${i * 0.1}s`
           }}
-            onMouseEnter={e => { if (activePage !== id) { e.currentTarget.style.background = "#f8fafc"; e.currentTarget.style.color = "#374151"; }}}
-            onMouseLeave={e => { if (activePage !== id) { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#64748b"; }}}
+            onMouseEnter={e => {
+              if (activePage !== id) {
+                e.currentTarget.style.background = "#f59e0b11";
+                e.currentTarget.style.color = "#fbbf24";
+                e.currentTarget.style.borderColor = "#f59e0b33";
+              }
+            }}
+            onMouseLeave={e => {
+              if (activePage !== id) {
+                e.currentTarget.style.background = "transparent";
+                e.currentTarget.style.color = "#78716c";
+                e.currentTarget.style.borderColor = "transparent";
+              }
+            }}
           >
-            <Icon size={18} />
+            <Icon size={17} />
             {label}
+            {activePage === id && (
+              <span style={{ marginLeft: "auto", fontSize: "14px" }}>{emoji}</span>
+            )}
           </button>
         ))}
       </div>
 
+      {/* Pro Card */}
       <div style={{
-        background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
-        borderRadius: "16px", padding: "20px", marginTop: "24px",
-        boxShadow: "0 8px 25px #6366f133"
+        background: "linear-gradient(135deg, #f59e0b, #d97706)",
+        borderRadius: "16px", padding: "18px", marginTop: "24px",
+        boxShadow: "0 8px 30px #f59e0b44",
+        animation: "glow-gold 3s ease-in-out infinite"
       }}>
-        <p style={{ fontSize: "14px", fontWeight: "700", marginBottom: "4px", color: "white" }}>⚡ Go Pro</p>
-        <p style={{ fontSize: "12px", color: "#c7d2fe", marginBottom: "14px" }}>Unlock unlimited posts & analytics</p>
+        <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "6px" }}>
+          <Crown size={16} color="#0a0800" />
+          <p style={{ fontSize: "14px", fontWeight: "800", color: "#0a0800" }}>Pro Plan</p>
+        </div>
+        <p style={{ fontSize: "11px", color: "#451a03", marginBottom: "12px" }}>Unlock unlimited posts & analytics</p>
         <button style={{
-          width: "100%", background: "white",
-          color: "#6366f1", border: "none", borderRadius: "8px",
-          padding: "8px", fontSize: "13px", fontWeight: "700", cursor: "pointer"
-        }}>Upgrade Now →</button>
-      </div>
-    </div>
-  );
-}
+          width: "100%", background: "#0a0800
